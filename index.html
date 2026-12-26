@@ -403,36 +403,125 @@ body {
     border: 1px solid #e2e8f0;
 }
 
+/* ==========================================
+   SJAM KKU - FIXED GALLERY FRAME V3
+   BINGKAI KEKAL TANPA PERGERAKAN
+========================================== */
+
 #perkhidmatan .service-gallery-content {
+
+    position: relative;
+
     width: 100%;
-
     height: auto;
-    aspect-ratio: auto;
 
-    display: block;
+    aspect-ratio: 4 / 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     overflow: hidden;
 
-    background: transparent;
+    background-color: #e2e8f0;
 
-    position: relative;
+    isolation: isolate;
+
+    text-align: center;
 }
+
+
+/* ==========================================
+   LATAR BELAKANG GAMBAR KABUR
+========================================== */
+
+#perkhidmatan .service-gallery-content::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -20px;
+
+    background-image:
+        var(--sjam-gallery-bg, none);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(20px) brightness(0.80);
+
+    transform: scale(1.10);
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   BINGKAI TABLET DAN KOMPUTER
+========================================== */
+
+@media (min-width: 768px) {
+
+    #perkhidmatan .service-gallery-content {
+
+        aspect-ratio: 16 / 9;
+
+    }
+
+}
+
+/* TAMAT FIXED GALLERY FRAME V3 */
 
 /* GAMBAR SLIDER */
 
+/* ==========================================
+   SJAM KKU - FULL IMAGE DISPLAY V3
+   GAMBAR PENUH TANPA POTONG
+========================================== */
+
 #perkhidmatan .service-gallery-image {
+
+    position: absolute;
+
+    inset: 0;
+
     display: block;
 
     width: 100%;
-    height: auto;
+    height: 100%;
+
     max-width: 100%;
+    max-height: 100%;
 
     object-fit: contain;
     object-position: center;
 
+    background: transparent;
+
     margin: 0;
     padding: 0;
+
+    z-index: 0;
 }
+
+
+/* PASTIKAN CAPTION DI HADAPAN GAMBAR */
+
+#perkhidmatan .service-gallery-content > img + p {
+
+    z-index: 1;
+
+    max-height: 35%;
+
+    overflow: hidden;
+}
+
+
+/* TAMAT FULL IMAGE DISPLAY V3 */
 
 /* CAPTION GAMBAR JIKA ADA */
 
@@ -4224,15 +4313,32 @@ if (menuBtn && mobileMenu) {
                 return;
             }
 
-            const item = images[index];
+// ==========================================
+// SJAM KKU - BLURRED BACKGROUND V3
+// GAMBAR PENUH DAN BINGKAI KEKAL
+// ==========================================
 
-            const img = document.createElement('img');
+const item = images[index];
 
-            img.src = item.url;
-            img.alt = item.alt || config.alt;
-            img.className = 'service-gallery-image';
+const img = document.createElement('img');
 
-            gallery.appendChild(img);
+// GAMBAR UTAMA
+img.src = item.url;
+img.alt = item.alt || config.alt;
+img.className = 'service-gallery-image';
+
+// LATAR BELAKANG MENGGUNAKAN GAMBAR SAMA
+gallery.style.setProperty(
+    '--sjam-gallery-bg',
+    `url(${JSON.stringify(img.src)})`
+);
+
+// MASUKKAN GAMBAR UTAMA
+gallery.appendChild(img);
+
+// ==========================================
+// TAMAT BLURRED BACKGROUND V3
+// ==========================================
 
             if (item.caption) {
 
